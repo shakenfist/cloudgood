@@ -56,9 +56,24 @@ Always run before proposing commits:
 pre-commit run --all-files
 ```
 
-This runs markdownlint-cli2 on all docs/*.md files, and skillsaw over the
-agent context (this file, and any skills added later). The Lint workflow
-runs the same hooks in CI.
+This runs markdownlint-cli2 on all docs/*.md files, skillsaw over the
+agent context (this file, and any skills added later), and the source size
+ratchet over the example programs. The Lint workflow runs the same hooks in
+CI, so they gate merges rather than only local commits.
+
+### The source size ratchet
+
+`tools/source-size-ratchet.py` fails when a tracked source file -- the
+example programs under examples/, and the scripts in tools/ -- grows past
+its entry in `tools/source-size-baseline`, or crosses 1,500 lines with no
+entry. Prose in docs/ is not counted. To make such a file longer anyway,
+raise its entry by hand (or add a line for it, sorted by path) and say in
+the pull request why it should grow rather than split; shrinking needs no
+edit. Generated source is listed in `tools/source-size-exclude` instead,
+each pattern with a comment saying why. The script is a byte-for-byte copy
+of `templates/source-size-ratchet/source-size-ratchet.py` in
+[shakenfist/development](https://github.com/shakenfist/development), so
+change it there and re-sync rather than editing this copy.
 
 ## Common Tasks
 

@@ -24,6 +24,34 @@ repos:
         additional_dependencies: [markdownlint-cli2@0.24.2]
         files: ^docs/.*\.md$
 
+  # The source size ratchet, from templates/source-size-ratchet/ in
+  # shakenfist/development. tools/source-size-baseline lists every
+  # source file over the threshold, which are the ones that owe a
+  # stated reason to stay whole; a commit that adds a file to it, or
+  # grows one past its entry, has to edit that file by hand and say
+  # why in the pull request. lint.yml runs every hook with
+  # `pre-commit run --all-files`, so this one gates merges as well as
+  # commits and no CI job of its own is needed.
+  #
+  # The script is stdlib only, so `language: system` needs no managed
+  # environment, and python3 is named rather than relying on the
+  # copy's executable bit, which a copy made through a web editor can
+  # lose; -I keeps tools/ off sys.path, so a module a pull request
+  # plants there, such as tools/fnmatch.py, cannot shadow the standard
+  # library and run inside the hook. pass_filenames is off because it
+  # measures the whole tree against the baseline rather than the files
+  # in the commit, and always_run is on because any source file, the
+  # baseline or the exclude file can change the verdict -- there is no
+  # `files:` pattern that is not narrower than what it reads.
+  - repo: local
+    hooks:
+      - id: source-size-ratchet
+        name: source size ratchet
+        entry: python3 -I tools/source-size-ratchet.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
   # skillsaw lints agent context -- AGENTS.md here, plus any skills,
   # hooks or MCP configuration added later -- for malformed frontmatter,
   # embedded credentials and invisible-unicode smuggling.

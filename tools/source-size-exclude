@@ -1,0 +1,11 @@
+# Repository-local exclusions for tools/source-size-ratchet.py. One
+# glob per line, anchored at the repository root, each with a comment
+# saying why that tree is not reviewed as source here. See
+# templates/source-size-ratchet/README.md in shakenfist/development.
+
+# Written by examples/video/mode13h/convert_image.py from
+# shakenfist.png: 64000 bytes of framebuffer data and a palette, one
+# hex byte at a time. Nobody reviews it, and regenerating it from a
+# different image would change its length for reasons that have
+# nothing to do with how long a file a reader can hold in their head.
+examples/video/mode13h/vga_image.h
