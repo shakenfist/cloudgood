@@ -2,7 +2,7 @@
 name: cloudgood-galera
 
 x-node: &node
-  image: mariadb:13.0
+  image: mariadb:13.1
   environment:
     MARIADB_ROOT_PASSWORD: demopass
   volumes:
