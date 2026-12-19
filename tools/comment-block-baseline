@@ -12,7 +12,6 @@
 # Comments here are not preserved when the tool rewrites this file.
 
 44 23 .github/workflows/mermaid-lint.yml
-47 31 .github/workflows/pr-re-review.yml
 20 20 .pre-commit-config.yaml
 28 28 examples/galera/flow-control/demo.sh
 234 50 tools/mermaid-lint.sh
