@@ -69,7 +69,10 @@ its entry in `tools/source-size-baseline`, or crosses 1,500 lines with no
 entry. Prose in docs/ is not counted. To make such a file longer anyway,
 raise its entry by hand (or add a line for it, sorted by path) and say in
 the pull request why it should grow rather than split; shrinking needs no
-edit. Generated source is listed in `tools/source-size-exclude` instead,
+edit. A comment block over 15 lines is ratcheted the same way, against
+`tools/comment-block-baseline`: lengthening one, or adding one, fails the
+hook until its entry is raised by hand with the reason in the pull
+request. Generated source is listed in `tools/source-size-exclude` instead,
 each pattern with a comment saying why. The script is a byte-for-byte copy
 of `templates/source-size-ratchet/source-size-ratchet.py` in
 [shakenfist/development](https://github.com/shakenfist/development), so

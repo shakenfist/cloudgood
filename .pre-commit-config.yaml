@@ -29,7 +29,8 @@ repos:
   # source file over the threshold, which are the ones that owe a
   # stated reason to stay whole; a commit that adds a file to it, or
   # grows one past its entry, has to edit that file by hand and say
-  # why in the pull request. lint.yml runs every hook with
+  # why in the pull request. Comment blocks over fifteen lines are
+  # ratcheted the same way against tools/comment-block-baseline. lint.yml runs every hook with
   # `pre-commit run --all-files`, so this one gates merges as well as
   # commits and no CI job of its own is needed.
   #
