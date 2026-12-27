@@ -31,7 +31,8 @@ virtualization. The content is aimed at developers learning about:
 - Wrap lines at 80 characters for prose paragraphs
 - Draw diagrams of structure or flow as `mermaid` fences, not ASCII art.
   Memory maps, bit-field layouts and directory trees stay as plain fences.
-  `tools/mermaid-lint.sh` renders every diagram (it needs docker)
+  After editing one, run `tools/mermaid-lint.sh`, which runs the same checker as
+  CI (it needs docker and a clone of shakenfist/actions)
 - Use single quotes for Python strings (per user preference)
 
 ## Annotations Syntax
