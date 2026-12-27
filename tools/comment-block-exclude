@@ -9,5 +9,7 @@
 # re-sync that lengthens one. A copy edited away from its template
 # is this repository's own again and belongs in the baseline.
 .github/workflows/export-repo-config.yml
+.github/workflows/mermaid-lint.yml
 .github/workflows/pr-re-review.yml
+tools/mermaid-lint.sh
 tools/source-size-ratchet.py
