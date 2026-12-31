@@ -21,7 +21,7 @@ repos:
         entry: markdownlint-cli2
         language: node
         language_version: lts
-        additional_dependencies: [markdownlint-cli2@0.24.2]
+        additional_dependencies: [markdownlint-cli2@0.25.0]
         files: ^docs/.*\.md$
 
   # The source size ratchet, from templates/source-size-ratchet/ in
@@ -57,6 +57,6 @@ repos:
   # hooks or MCP configuration added later -- for malformed frontmatter,
   # embedded credentials and invisible-unicode smuggling.
   - repo: https://github.com/stbenjam/skillsaw
-    rev: v0.23.0
+    rev: v0.25.0
     hooks:
       - id: skillsaw
